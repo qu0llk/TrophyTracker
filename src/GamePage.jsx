@@ -1,6 +1,7 @@
 import React, { useState } from "react"
 import Cover from "./Cover"
 import achievements from "./achievements.json"
+import ThemeSwitch from "./ThemeSwitch"
 
 export default function GamePage({ game }) {
   const list = achievements[game.id]
@@ -30,6 +31,7 @@ export default function GamePage({ game }) {
       <nav>
         <a href="./">Каталог игр</a>
         <a href="?saved">Мои игры</a>
+        <ThemeSwitch />
       </nav>
 
       <header>

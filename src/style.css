@@ -18,7 +18,7 @@ main {
 
 nav {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
   border-bottom: 1px solid var(--line);
 }
 
@@ -121,7 +121,7 @@ button[aria-pressed="true"] svg {
   }
 }
 
-@media (prefers-color-scheme: light) {
+html[data-theme="light"] {
   body {
     --line: #d3d3ce;
     --gold: #73591d;
@@ -202,7 +202,7 @@ button[aria-pressed="true"] svg {
   cursor: pointer;
 }
 
-.game span {
+.game label span {
   padding: 14px 0;
   color: var(--muted);
   font-size: 16px;
@@ -226,7 +226,7 @@ button[aria-pressed="true"] svg {
   cursor: pointer;
 }
 
-@media (prefers-color-scheme: light) {
+html[data-theme="light"] {
   .game b {
     color: #232523;
   }
@@ -289,5 +289,51 @@ button[aria-pressed="true"] svg {
 
   .game h1 {
     font-size: 18px;
+  }
+}
+
+nav a:first-child {
+  margin-right: auto;
+}
+
+.theme-switch {
+  display: grid;
+  place-items: center;
+  min-width: 46px;
+  min-height: 44px;
+  margin-left: 8px;
+  padding: 0;
+}
+
+.theme-track {
+  display: block;
+  width: 40px;
+  height: 22px;
+  border: 1px solid var(--muted);
+  border-radius: 20px;
+  background: var(--line);
+}
+
+.theme-track::after {
+  content: "☾";
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin: 2px;
+  border-radius: 50%;
+  background: #f5eedb;
+  color: #332c1b;
+  font: bold 14px/1 Arial, sans-serif;
+}
+
+.theme-switch[aria-checked="true"] .theme-track::after {
+  content: "☀";
+  transform: translateX(18px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-track::after {
+    transition: transform 160ms ease;
   }
 }

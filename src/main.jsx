@@ -2,6 +2,7 @@ import React, { useState } from "react"
 import { createRoot } from "react-dom/client"
 import Cover from "./Cover"
 import GamePage from "./GamePage"
+import ThemeSwitch from "./ThemeSwitch"
 
 // Номер игры в Steam нужен для загрузки обложки.
 const games = [
@@ -49,6 +50,7 @@ function Catalog() {
       <nav>
         <a href="./" aria-current={!onlySaved}>Каталог игр</a>
         <a href="?saved" aria-current={onlySaved}>Мои игры · {saved.length}</a>
+        <ThemeSwitch />
       </nav>
 
       <input type="search" placeholder="Поиск по названию" aria-label="Поиск по названию"
